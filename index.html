@@ -338,23 +338,25 @@
       }
 #view-deals a { color: var(--accent); }
 #view-deals .wrap {
-        max-width: 1040px;
+        max-width: 1120px;
         margin: 0 auto;
-        padding: 28px 18px 56px;
+        padding: 34px 20px 56px;
       }
-#view-deals .page-head { margin-bottom: 22px; }
+#view-deals .page-head { margin-bottom: 20px; }
 #view-deals .page-head h1 {
         font-family: "Noto Serif TC", serif;
         font-weight: 900;
-        font-size: 2rem;
-        line-height: 1.25;
+        font-size: 1.55rem;
         margin: 0 0 6px;
-        letter-spacing: 0.02em;
+        display: flex;
+        align-items: center;
+        gap: 12px;
       }
+#view-deals .page-head h1::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 #view-deals .page-head .sub {
         margin: 0;
-        color: var(--ink-soft);
-        font-size: 0.95rem;
+        color: var(--muted);
+        font-size: 0.97rem;
       }
 #view-deals .page-head .sub a {
         font-weight: 700;
@@ -410,7 +412,6 @@
 #view-deals .cards { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: start; }
 @media (min-width: 860px) {
 #view-deals .cards { grid-template-columns: 1fr 1fr; }
-#view-deals .page-head, #view-deals section[aria-labelledby="sec-home"] { max-width: 700px; margin-left: auto; margin-right: auto; }
 }
 #view-deals .card {
         background: var(--surface);
@@ -721,7 +722,7 @@
         padding-top: 18px;
         color: var(--muted);
         font-size: 0.9rem;
-        text-align: center;
+        text-align: left;
       }
 #view-deals footer p { margin: 4px 0; }
 #view-deals footer a { font-weight: 700; text-decoration: none; }
