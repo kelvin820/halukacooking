@@ -1834,7 +1834,28 @@
         window.scrollTo(0, 0);
       }
 
+      var currentTab = "recipes";
+
+      function tabFromHash() {
+        var h = (window.location.hash || "").replace(/^#/, "");
+        if (h === "deals") return "deals";
+        if (h === "tools") return "tools";
+        return "recipes";
+      }
+
+      function syncHash(tab) {
+        var target = "#" + tab;
+        if (window.location.hash === target) return;
+        try {
+          history.pushState(null, "", target);
+        } catch (e) {
+          window.location.hash = target;
+        }
+      }
+
       function goHome(anchor) {
+        currentTab = "recipes";
+        syncHash("recipes");
         document.getElementById("view-deals").style.display = "none";
         document.getElementById("view-tools").style.display = "none";
         document.getElementById("tab-recipes").setAttribute("aria-selected", "true");
@@ -1863,6 +1884,8 @@
       }
 
       function setTab(tab) {
+        currentTab = tab;
+        syncHash(tab);
         if (tab === "deals") {
           document.getElementById("view-home").style.display = "none";
           document.getElementById("view-recipe").style.display = "none";
@@ -1894,10 +1917,20 @@
         gotoRecipes.addEventListener("click", function (e) { e.preventDefault(); goHome("recipes"); });
       }
 
+      function applyHash() {
+        var tab = tabFromHash();
+        if (tab !== currentTab) setTab(tab);
+      }
+      window.addEventListener("hashchange", applyHash);
+      window.addEventListener("popstate", applyHash);
+
       renderHero();
       bindOpeners(document);
       renderChips();
       renderGrid();
+
+      var initialTab = tabFromHash();
+      if (initialTab !== "recipes") setTab(initialTab);
     </script>
   </body>
 </html>
