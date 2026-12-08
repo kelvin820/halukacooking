@@ -481,6 +481,27 @@
         outline-offset: 2px;
       }
 #view-deals a.shop-btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
+#view-deals .card-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#view-deals a.video-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 8px 16px;
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--accent-deep);
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-decoration: none;
+      }
+#view-deals a.video-btn:hover { border-color: var(--accent); color: var(--accent); }
+#view-deals a.video-btn:focus-visible {
+        outline: 2px solid var(--accent-deep);
+        outline-offset: 2px;
+      }
+#view-deals a.video-btn svg { width: 14px; height: 14px; flex: 0 0 auto; }
 @media (min-width: 860px) {
 #view-deals .cards.week-cards { grid-template-columns: 1fr; }
 }
@@ -1042,6 +1063,7 @@
               <p class="period">12/8（二）～ 12/14（一）</p>
               <div class="card-actions">
                 <a class="shop-btn" href="https://www.fabxstudio.com/haluka_cookingXSANRIO" target="_blank" rel="noopener">跟團去<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+                <a class="video-btn" href="https://www.instagram.com/reel/Dgrg7oDxrCY/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>看示範影片</a>
               </div>
             </div>
 <details class="expander">
@@ -1051,18 +1073,6 @@
                 <li>出貨安排：付款後 7 個工作日內寄達</li>
                 <li>訂購連結即享品牌原廠保固 365 天</li>
                 <li>👩🏻‍💻 <a href="https://lin.ee/UXhOgEt" target="_blank" rel="noopener">真人客服｜為美設計 五星級評價</a></li>
-              </ul>
-            </details>
-            <details class="expander">
-              <summary>
-                <span class="exp-label">看介紹</span>
-                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </summary>
-              <ul class="points">
-                <li>極緻全磁吸系列：安全、快速、美型，滿足工作、旅行舒適需求</li>
-                <li>三麗鷗款 4 個角色：Hello Kitty、酷洛米、美樂蒂、布丁狗</li>
-                <li>素色款 4 色：晨霧藍、暖曦杏、暮光灰、月光白</li>
-                <li>滿 780 元宅配免運</li>
               </ul>
             </details>
           </article>
